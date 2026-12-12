@@ -6,6 +6,7 @@ set "LIB=%ROOT%\lib\common.bat"
 
 call "%LIB%" init
 call "%LIB%" elevate "%~f0"
+if errorlevel 99 exit /b 0
 call "%LIB%" banner "Remove Discord-Dpi Service"
 
 call "%LIB%" progress 6 30 "Stopping Discord-Dpi service..."

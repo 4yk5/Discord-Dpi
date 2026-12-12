@@ -35,8 +35,9 @@ cls
 call "%~f0" banner "Administrator Elevation"
 echo   %C_YELLOW%[!]%C_RESET% Administrator privileges are required to load the WinDivert driver.
 echo   %C_GRAY%    Requesting UAC elevation...%C_RESET%
-powershell -NoProfile -Command "Start-Sleep -Milliseconds 350; Start-Process -FilePath '%_CALLER%' -Verb RunAs" >nul 2>&1
-exit 99
+set "_ELEVATE_TARGET=%_CALLER%"
+powershell -NoProfile -Command "Start-Sleep -Milliseconds 350; Start-Process -FilePath $env:_ELEVATE_TARGET -Verb RunAs" >nul 2>&1
+exit /b 99
 
 :banner
 cls
@@ -50,7 +51,7 @@ echo   %C_CYAN%║%C_RESET%%C_BOLD%%C_CYAN%    ^| ^| ^| ^| / __^|/ __/ _ \^| '__
 echo   %C_CYAN%║%C_RESET%%C_BOLD%%C_BLUE%    ^| ^|_^| ^| \__ \ (_^| (_) ^| ^| ^| (_^| ^|_____^| ^|_^| ^|  __/ ^| ^|      %C_RESET%%C_CYAN%║%C_RESET%
 echo   %C_CYAN%║%C_RESET%%C_BOLD%%C_MAGENTA%    ^|____/^|_^|___/\___\___/^|_^|  \__,_^|     ^|____/^|_^|   ^|___^|     %C_RESET%%C_CYAN%║%C_RESET%
 echo   %C_CYAN%║%C_RESET%                                                                %C_CYAN%║%C_RESET%
-echo   %C_CYAN%║%C_RESET%        %C_GRAY%Discord-Only DPI Bypass%C_RESET%   ^|   %C_BOLD%%C_WHITE%Created by %C_CYAN%4yk5%C_RESET%         %C_CYAN%║%C_RESET%
+echo   %C_CYAN%║%C_RESET%         %C_GRAY%Discord-Only DPI Bypass%C_RESET%   ^|   %C_BOLD%%C_WHITE%Created by %C_CYAN%4yk5%C_RESET%          %C_CYAN%║%C_RESET%
 echo   %C_CYAN%╚════════════════════════════════════════════════════════════════╝%C_RESET%
 if defined _SUB echo   %C_GRAY%Mode:%C_RESET% %C_WHITE%!_SUB!%C_RESET%
 endlocal

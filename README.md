@@ -1,6 +1,6 @@
 # Discord-Dpi
 
-Lightweight, **Discord-only** DPI bypass for Windows. Access Discord at full speed without a VPN — and without slowing down your internet, breaking websites, or touching your DNS.
+Lightweight, **Discord-only** DPI bypass for Windows. Access Discord at full speed without a VPN, and without slowing down your internet, breaking websites, or touching your DNS.
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
 ![Scope](https://img.shields.io/badge/Scope-Discord%20Only-5865F2.svg)
@@ -72,6 +72,27 @@ Discord-Dpi/
 
 ---
 
+## Third-Party Binaries & Verification
+
+The `bin/` folder bundles unmodified, signed upstream binaries so installation works out of the box:
+
+- [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) (`v0.2.3rc3`, Apache-2.0)
+- [WinDivert](https://github.com/basil00/WinDivert) (LGPL-3.0 / GPL-2.0, EV-signed kernel driver)
+
+You can verify every binary in PowerShell (`Get-FileHash <path> -Algorithm SHA256`) against these SHA-256 checksums:
+
+| File | SHA-256 |
+| :--- | :--- |
+| `bin/x86_64/goodbyedpi.exe` | `8d412b094bb9c137ff25ba9a794d1122ecc84bb776debff6c249723a13cc31cd` |
+| `bin/x86_64/WinDivert.dll` | `6110bfa44667405179c3e15e12af1b62037e447ed59b054b19042032995e6c7e` |
+| `bin/x86_64/WinDivert64.sys` | `e69b5ba3f0cd6cfb2983e442636e7f0b342b61b15264b0328317d4559c82cf50` |
+| `bin/x86/goodbyedpi.exe` | `66e202c9fce9e769e2bc791b7fd6f56f21eab59f607f4ed0724e0c68c430dd1f` |
+| `bin/x86/WinDivert.dll` | `625ffdd95bfabff32d0e8a95beabcd303c01c8bba73b90402d4e84d6e15dd8e5` |
+| `bin/x86/WinDivert32.sys` | `29ca5ceb59c9c6993a349e82b1fd46078e6f8a302764153ab84fa22e382fcdca` |
+| `bin/x86/WinDivert64.sys` | `e69b5ba3f0cd6cfb2983e442636e7f0b342b61b15264b0328317d4559c82cf50` |
+
+---
+
 ## License
 
-Released under the [MIT License](LICENSE).
+Scripts and configuration in this repository are released under the [MIT License](LICENSE).

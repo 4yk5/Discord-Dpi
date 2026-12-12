@@ -6,6 +6,7 @@ set "LIB=%ROOT%\lib\common.bat"
 
 call "%LIB%" init
 call "%LIB%" elevate "%~f0"
+if errorlevel 99 exit /b 0
 call "%LIB%" banner "Install Discord-Dpi Service"
 
 echo   %C_GRAY%Installs an auto-start Windows service that ONLY targets%C_RESET%
