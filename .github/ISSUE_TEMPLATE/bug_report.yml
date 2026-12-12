@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report an installation, service, or connection issue with Discord-Dpi
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide clear details so we can reproduce and fix the issue quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug
+      description: What happened vs. what you expected to happen?
+      placeholder: e.g. Service fails to start, or Discord still gets stuck on RTC Connecting...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps you took before seeing the issue.
+      placeholder: |
+        1. Extracted ZIP to C:\Discord-Dpi
+        2. Ran 1.Install_Discord-Dpi.bat
+        3. Opened Discord...
+    validations:
+      required: true
+  - type: dropdown
+    id: windows-version
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Windows 10/11 (x86 / 32-bit)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console Output / Notes
+      description: Paste any error message shown by the script (if applicable).
+      render: text
+    validations:
+      required: false

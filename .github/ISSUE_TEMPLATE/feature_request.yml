@@ -1,0 +1,30 @@
+name: Feature or Domain Request
+description: Suggest a script improvement or request a missing Discord domain
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to improve Discord-Dpi or a Discord domain missing from `config/discord_blacklist.txt`?
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What limitation or missing Discord functionality are you running into?
+    validations:
+      required: false
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Change
+      description: Describe the improvement or list the official Discord domain(s) to include.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context
+      description: Any extra details, ISP notes, or references.
+    validations:
+      required: false

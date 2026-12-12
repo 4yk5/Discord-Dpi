@@ -1,0 +1,69 @@
+name: Repository Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify required files and binaries
+        shell: pwsh
+        run: |
+          $required = @(
+            "1.Install_Discord-Dpi.bat",
+            "2.Remove_Discord-Dpi.bat",
+            "lib/common.bat",
+            "config/discord_blacklist.txt",
+            "bin/x86/goodbyedpi.exe",
+            "bin/x86/WinDivert.dll",
+            "bin/x86/WinDivert32.sys",
+            "bin/x86/WinDivert64.sys",
+            "bin/x86_64/goodbyedpi.exe",
+            "bin/x86_64/WinDivert.dll",
+            "bin/x86_64/WinDivert64.sys",
+            "LICENSE",
+            "README.md"
+          )
+          foreach ($path in $required) {
+            if (-not (Test-Path $path)) {
+              Write-Error "Missing required file: $path"
+              exit 1
+            }
+          }
+          Write-Host "All $($required.Count) required files present."
+
+      - name: Validate domain blacklist format
+        shell: pwsh
+        run: |
+          $lines = Get-Content "config/discord_blacklist.txt"
+          $domains = $lines | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
+          if ($domains.Count -eq 0) {
+            Write-Error "discord_blacklist.txt is empty."
+            exit 1
+          }
+          foreach ($d in $domains) {
+            if ($d -notmatch '^[a-z0-9.-]+\.[a-z]{2,}$') {
+              Write-Error "Invalid domain entry in discord_blacklist.txt: '$d'"
+              exit 1
+            }
+          }
+          Write-Host "Validated $($domains.Count) Discord domain entries."
+
+      - name: Verify batch helper entrypoints
+        shell: pwsh
+        run: |
+          $common = Get-Content "lib/common.bat" -Raw
+          foreach ($label in @(":init", ":elevate", ":banner", ":footer", ":progress", ":detect_arch", ":cleanup_services", ":install_service")) {
+            if ($common -notmatch [regex]::Escape($label)) {
+              Write-Error "Missing label $label in lib/common.bat"
+              exit 1
+            }
+          }
+          Write-Host "Batch helper labels verified."
